@@ -1,13 +1,21 @@
 Variables
 
 
-State
-===
+### State
+- **Inertial Position**  
+  $\vec{\mathstrut p_{I}} \in \mathbb{R}^3$
 
-- Position $\vec{p}_{I} \in \mathbb{R}^3$ Inertial Position
-- Velocity $\vec{v_{I}} \in \mathbb{R}^3$ 
-- Orientation $q_{B}^{I} \in SU(2)$
-- Angular Velocity $\vec{\omega_{B}^{I}} \in \mathbb{R}^3$
+
+
+- **Inertial Velocity**  
+  $\vec{\mathstrut v_{I}} \in \mathbb{R}^3$
+
+
+- **Orientation**  
+  $q_{B}^{I} \in SU(2)$
+
+- **Angular Velocity**  
+  $\vec{\omega}_{B}^{I} \in \mathbb{R}^3$
 
 
 Reference Frames
@@ -49,7 +57,7 @@ Surfaces
 Power
 -----
 
-- Thrust ($\vec{T} \in \mathbb{R}^3$)
+- Thrust ($\vec{\mathstrut T} \in \mathbb{R}^3$)
 
 Problem Extensions
 -----
