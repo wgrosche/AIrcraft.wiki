@@ -57,7 +57,9 @@ Surfaces
 Power
 -----
 
-- Thrust ($\vec{\mathstrut T} \in \mathbb{R}^3$)
+- **Thrust** — $\displaystyle \vec{T} \in \mathbb{R}^3$
+
+
 
 Problem Extensions
 -----
