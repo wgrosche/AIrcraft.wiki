@@ -29,4 +29,63 @@ Allows higher order terms in the expansion and neglects contribution of the dyna
 
 Here the coefficients are modelled by a small mlp. Due to the difficulties in integrating larger models with traditional MPC only fairly limited work has been done on developing this model. Further work will be necessary to embed shape information at a later date.
 
-# 
+# Damping
+
+The models above are formed from a static dataset and do not capture dynamic effects at the lifting surfaces. This underestimates the effective angles of attack and sideslip when calculating the aerodynamic moments. To counteract this we introduce a simple approximation of the effective angles:
+
+### Rolling Moment $\(C_l\)$
+
+The rolling moment is the result of lift differences between the left and right wings. When in motion behaviour deviates from the static case primarily due to the roll-and yaw-rates ($p$, $r$ resp.). 
+
+When rolling the effective angle of attack for the wings changes as:
+
+Right Wing:
+$\alpha_{W,r} = \arctan(\frac{v_z + bp/4}{v_x})$
+
+Left Wing:
+$\alpha_{W,l} = \arctan(\frac{v_z - bp/4}{v_x})$
+
+And similarly the dynamic pressure due to yaw rate:
+
+Right Wing:
+$\bar{q}_r= 0.5 * 1.225 * (v_x - br/4)$
+
+Left Wing:
+$\bar{q}_l= 0.5 * 1.225 * (v_x + br/4)$
+
+The lever arm of b/4 is chosen for simplicity (b is full span of the plane and we assume the lift attacks at mid-wing). The roll rate thus damps further roll whereas the yaw rate accelerates it.
+
+### Pitching Moment
+
+The relevant surface for the pitching moment is the elevator. It is primarily affected by the pitching rate and the effect is damping in nature.
+
+The angle of attack at the elevator changes as:
+$\alpha_{e} = \arctan(\frac{v_z + r_e q/4}{v_x})$
+
+, where $r_e$ is the moment arm for the elevator (distance between centre of pressure and elevator).
+
+### Yawing Moment
+
+With similar reasoning the damping effects of the rudder's yaw rate yield the 'effective angle of attack' for the rudder (which amounts to an angle of sideslip in the dataset):
+
+$\arcsin\(\frac{v_y + r_rr}{|\vec{v}|r_rr}\)$
+
+Where the confusingly chosen $r_r$ is the rudder moment arm.
+
+# Dataset limitations
+
+Due to limits on the data collected from CFD simulations and windtunnel tests the accuracy of our models is limited outside of the flight envelope:
+
+$\alpha \in [-10\degree, 10\degree]$
+
+$\beta \in [-10\degree, 10\degree]$
+
+$v_x \in [20m/s, 80m/s]$
+
+To account for this we introduce clipping on the derived values above and simulate stall:
+
+We define the stall thresholds for $\(\alpha\)$ and $\(\beta\)$ as:
+
+$\alpha_{\text{stall}} = \beta_{\text{stall}} = \pm 10\degree$
+
+A sigmoid function is used to smoothly decrease effectiveness as the magnitude of the angle exceeds the stall threshold. This is applied to the pitch moment as well as the lift.
