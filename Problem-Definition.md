@@ -32,16 +32,29 @@ This model makes the simplifying assumption of a non-rotating earth. Extension t
 Useful Additions
 ------
 
-- Relative Airspeed
+- Relative Airspeed: 
+
+$q^{-1} \vec{v} q$
+
 - Dynamic Pressure
-- Angle of Attack: $\alpha = \arctan \left(\frac{v_{B}^{I} \cdot e_{B}^{Z}}{v_{B}^{I} \cdot e_{B}^{X}}\right)$
+
+- Angle of Attack: 
+
+$\alpha = \arctan \left(\frac{v_{B}^{I} \cdot e_{B}^{Z}}{v_{B}^{I} \cdot e_{B}^{X}}\right)$
+
 - Angle of Sideslip
+
 - Angle of Roll
-    - Derivative of Angle of Roll
+
+- Derivative of Angle of Roll
+
 - Angle of Pitch
-    - Derivative of Angle of Pitch
+
+- Derivative of Angle of Pitch
+
 - Angle of Yaw
-    - Derivative of Angle of Yaw
+
+- Derivative of Angle of Yaw
 
 
 Controls
